@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: C:\Users\mikie\AppData\Local\Microsoft\WinGet\Packages\Kubernetes.kompose_Microsoft.Winget.Source_8wekyb3d8bbwe\kompose.exe convert -c -f .\openvsx.yml
+    kompose.version: 1.37.0 (fb0539e64)
+  labels:
+    io.kompose.service: openvsx-webui
+  name: openvsx-webui
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: openvsx-webui
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: C:\Users\mikie\AppData\Local\Microsoft\WinGet\Packages\Kubernetes.kompose_Microsoft.Winget.Source_8wekyb3d8bbwe\kompose.exe convert -c -f .\openvsx.yml
+        kompose.version: 1.37.0 (fb0539e64)
+      labels:
+        io.kompose.service: openvsx-webui
+    spec:
+      containers:
+        - image: ghcr.io/eclipse/openvsx-webui:v0.9.5
+          name: openvsx-webui
+          ports:
+            - containerPort: 3000
+              protocol: TCP
+      restartPolicy: Always

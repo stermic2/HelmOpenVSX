@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: C:\Users\mikie\AppData\Local\Microsoft\WinGet\Packages\Kubernetes.kompose_Microsoft.Winget.Source_8wekyb3d8bbwe\kompose.exe convert -c -f .\openvsx.yml
+    kompose.version: 1.37.0 (fb0539e64)
+  labels:
+    io.kompose.service: openvsx-server
+  name: openvsx-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: openvsx-server
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: C:\Users\mikie\AppData\Local\Microsoft\WinGet\Packages\Kubernetes.kompose_Microsoft.Winget.Source_8wekyb3d8bbwe\kompose.exe convert -c -f .\openvsx.yml
+        kompose.version: 1.37.0 (fb0539e64)
+      labels:
+        io.kompose.service: openvsx-server
+    spec:
+      containers:
+        - image: ghcr.io/eclipse/openvsx-server:v0.9.5
+          livenessProbe:
+            exec:
+              command:
+                - curl http://openvsx-server:8080
+            failureThreshold: 6
+            periodSeconds: 10
+            timeoutSeconds: 10
+          name: openvsx-server
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          volumeMounts:
+            - mountPath: /home/openvsx/server/config/application.yml
+              name: openvsx-server-claim0
+      restartPolicy: Always
+      volumes:
+        - name: openvsx-server-claim0
+          persistentVolumeClaim:
+            claimName: openvsx-server-claim0
